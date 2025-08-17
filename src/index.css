@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Chat App Design System */
+    --background: 220 13% 18%;
+    --foreground: 220 9% 96%;
+
+    --card: 220 13% 21%;
+    --card-foreground: 220 9% 96%;
+
+    --popover: 220 13% 21%;
+    --popover-foreground: 220 9% 96%;
+
+    --primary: 262 52% 47%;
+    --primary-foreground: 220 9% 96%;
+    --primary-glow: 262 52% 67%;
+
+    --secondary: 220 13% 25%;
+    --secondary-foreground: 220 9% 96%;
+
+    --muted: 220 13% 16%;
+    --muted-foreground: 220 9% 65%;
+
+    --accent: 262 52% 47%;
+    --accent-foreground: 220 9% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 9% 96%;
+
+    --border: 220 13% 25%;
+    --input: 220 13% 25%;
+    --ring: 262 52% 47%;
+
+    --radius: 0.75rem;
+
+    /* Chat-specific colors */
+    --chat-bubble-sent: 262 52% 47%;
+    --chat-bubble-received: 220 13% 25%;
+    --chat-input: 220 13% 21%;
+    --chat-sidebar: 220 13% 16%;
+    --online-indicator: 142 76% 36%;
+    --typing-indicator: 48 96% 53%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(262 52% 47%), hsl(262 52% 67%));
+    --gradient-chat: linear-gradient(180deg, hsl(220 13% 18%), hsl(220 13% 16%));
+    
+    /* Shadows */
+    --shadow-chat: 0 4px 12px hsl(220 13% 10% / 0.3);
+    --shadow-message: 0 2px 8px hsl(220 13% 10% / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .light {
+    /* Light mode for chat app */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+    --chat-bubble-sent: 262 52% 47%;
+    --chat-bubble-received: 220 13% 95%;
+    --chat-input: 0 0% 100%;
+    --chat-sidebar: 220 13% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+
+  /* Chat animations */
+  .message-enter {
+    animation: messageSlideIn 0.2s ease-out;
+  }
+
+  .typing-dots {
+    animation: typingDots 1.4s infinite ease-in-out;
+  }
+
+  @keyframes messageSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes typingDots {
+    0%, 60%, 100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-10px);
+    }
+  }
+}
